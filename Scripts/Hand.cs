@@ -14,8 +14,6 @@ public class Hand : MonoBehaviour
     Vector3 rightposReverse = new Vector3(-0.15f, -0.15f, 0);
     Quaternion leftRot = Quaternion.Euler(0, 0, -35);
     Quaternion leftRotReverse = Quaternion.Euler(0, 0, -135);
-    Quaternion backLeftRot = Quaternion.Euler(0, 0, 45);
-    Quaternion backLeftRotReverse = Quaternion.Euler(0, 0, -45);
 
 
 
@@ -28,25 +26,17 @@ public class Hand : MonoBehaviour
     {
         bool isReverse = player.flipX;
 
-        if (isLeft && isHand)
+        if (isLeft)
         {
             transform.localRotation = isReverse ? leftRotReverse : leftRot;
             spriter.flipY = isReverse;
             spriter.sortingOrder = isReverse ? 4 : 6;
         }
-        else if(isHand)
+        else
         {
             transform.localPosition = isReverse ? rightposReverse : rightpos;
             spriter.flipX = isReverse;
             spriter.sortingOrder = isReverse ? 6 : 4;
-        }
-        else if(isLeft)
-        {
-            transform.localRotation = isReverse ? backLeftRotReverse : backLeftRot;
-        }
-        else
-        {
-            transform.localRotation = isReverse ? backLeftRotReverse : backLeftRot;
         }
     }
 }

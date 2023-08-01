@@ -29,9 +29,6 @@ public class Weapon : MonoBehaviour
             case 0:
                 transform.Rotate(Vector3.back * speed * Time.deltaTime);
                 break;
-            case 1:
-                transform.Rotate(Vector3.left * speed * Time.deltaTime);
-                break;
             default:
                 timer += Time.deltaTime;
                 if (timer > speed)
@@ -77,10 +74,6 @@ public class Weapon : MonoBehaviour
             case 0:
                 speed = 150 * Character.WeaponSpeed;
                 Batch();
-                break;
-            case 1:
-                speed = 100 * Character.WeaponSpeed;
-                StartCoroutine(Rake());
                 break;
             default:
                 speed = 0.3f * Character.WeaponRate;
